@@ -20,8 +20,9 @@ class CalculateHoraExtraUseCase @Inject constructor() {
 
         val totalHorasExtras = max(0.0, horasTotales - LIMITE_NORMAL)
 
-        val horasAl35 = min(totalHorasExtras, 24.0)
-        val horasAl100 = max(0.0, totalHorasExtras - 24.0)
+        val rango35 = LIMITE_35_PORCIENTO - LIMITE_NORMAL
+        val horasAl35 = min(totalHorasExtras, rango35)
+        val horasAl100 = max(0.0, totalHorasExtras - rango35)
 
         val monto35 = horasAl35 * (valorHoraNormal * 1.35)
         val monto100 = horasAl100 * (valorHoraNormal * 2.0)
