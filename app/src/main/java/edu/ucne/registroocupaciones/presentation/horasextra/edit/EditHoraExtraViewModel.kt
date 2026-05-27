@@ -94,7 +94,7 @@ class EditHoraExtraViewModel @Inject constructor(
                 fechaHasta = s.fechaHasta,
                 horasTotales = s.horasTotales.toDouble(),
                 horasNocturnas = s.horasNocturnas.toDouble(),
-                montoPagado = 0.0 // El UseCase lo calculará
+                montoPagado = 0.0
             )
 
             upsertHoraExtraUseCase(horaExtra).onSuccess {
