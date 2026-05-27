@@ -11,6 +11,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import edu.ucne.registroocupaciones.presentation.empleado.edit.EditEmpleadoScreen
 import edu.ucne.registroocupaciones.presentation.empleado.list.EmpleadoListScreen
+import edu.ucne.registroocupaciones.presentation.horasextra.edit.EditHoraExtraScreen
+import edu.ucne.registroocupaciones.presentation.horasextra.list.HoraExtraListScreen
 import edu.ucne.registroocupaciones.presentation.ocupacion.edit.EditOcupacionScreen
 import edu.ucne.registroocupaciones.presentation.ocupacion.list.OcupacionListScreen
 import kotlinx.coroutines.launch
@@ -70,6 +72,27 @@ fun OcupacionNavHost(
                     empleadoId = args.empleadoId,
                     onNavigateBack = { navController.navigateUp() },
                     onDrawer = { scope.launch { drawerState.open() } },
+                )
+            }
+
+            composable<Screen.HoraExtraList> {
+                HoraExtraListScreen(
+                    onDrawer = { scope.launch { drawerState.open() } },
+                    goToEdit = { id ->
+                        navController.navigate(Screen.HoraExtraForm(id))
+                    },
+                    goToCreate = {
+                        navController.navigate(Screen.HoraExtraForm(0))
+                    }
+                )
+            }
+
+            composable<Screen.HoraExtraForm> {
+                val args = it.toRoute<Screen.HoraExtraForm>()
+                EditHoraExtraScreen(
+                    horaExtraId = args.horaExtraId,
+                    onNavigateBack = { navController.navigateUp() },
+                    onDrawer = { scope.launch { drawerState.open() } }
                 )
             }
         }
