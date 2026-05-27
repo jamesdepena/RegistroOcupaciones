@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.HorizontalDivider
@@ -76,6 +77,14 @@ fun DrawerMenu(
                             isSelected = selectedItem.value == "Empleados"
                         ) {
                             handleItemClick(Screen.EmpleadoList, "Empleados")
+                        }
+
+                        DrawerItem(
+                            title = "Horas Extras",
+                            icon = Icons.Filled.DateRange,
+                            isSelected = selectedItem.value == "Horas Extras"
+                        ) {
+                            handleItemClick(Screen.HoraExtraList, "Horas Extras")
                         }
                     }
                 }
