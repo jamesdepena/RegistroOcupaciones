@@ -91,7 +91,6 @@ private fun HoraExtraListBody(
                     HoraExtraCard(
                         horaExtra = horaExtra,
                         onClick = { onEvent(ListHoraExtraUiEvent.Edit(horaExtra.horaExtraId)) },
-                        onDelete = { onEvent(ListHoraExtraUiEvent.Delete(horaExtra.horaExtraId)) }
                     )
                 }
             }
@@ -103,7 +102,6 @@ private fun HoraExtraListBody(
 private fun HoraExtraCard(
     horaExtra: HoraExtra,
     onClick: () -> Unit,
-    onDelete: () -> Unit,
 ) {
     val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -148,9 +146,7 @@ private fun HoraExtraCard(
                 IconButton(onClick = onClick) {
                     Icon(Icons.Default.Edit, contentDescription = "Editar", tint = MaterialTheme.colorScheme.primary)
                 }
-                IconButton(onClick = onDelete) {
-                    Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = Color.Red)
-                }
+
             }
         }
     }
