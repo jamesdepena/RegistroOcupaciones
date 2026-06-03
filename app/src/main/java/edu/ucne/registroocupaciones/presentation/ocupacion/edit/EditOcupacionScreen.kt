@@ -7,13 +7,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ElevatedCard
@@ -27,7 +29,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -52,8 +53,9 @@ fun EditOcupacionScreen(
         viewModel.onEvent(EditOcupacionUiEvent.Load(ocupacionId))
     }
 
-    if (state.saved || state.deleted) {
-        SideEffect {
+    LaunchedEffect(state.saved, state.deleted) {
+        if (state.saved || state.deleted) {
+            viewModel.resetNavigation()
             onNavigateBack()
         }
     }
@@ -79,11 +81,6 @@ private fun EditOcupacionBody(
             CenterAlignedTopAppBar(
                 title = { Text(if (state.isNew) "Nueva Ocupación" else "Editar Ocupación") },
                 navigationIcon = {
-                    IconButton(onClick = onDrawer) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menú")
-                    }
-                },
-                actions = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Regresar")
                     }
@@ -96,6 +93,8 @@ private fun EditOcupacionBody(
                 .fillMaxSize()
                 .padding(padding)
                 .padding(8.dp)
+                .verticalScroll(rememberScrollState())
+                .imePadding()
         ) {
             ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {

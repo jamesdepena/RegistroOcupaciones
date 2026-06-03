@@ -10,9 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,12 +63,7 @@ private fun OcupacionListBody(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Listado de Ocupaciones") },
-                navigationIcon = {
-                    IconButton(onClick = onDrawer) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menú")
-                    }
-                }
+                title = { Text("Listado de Ocupaciones") }
             )
         },
         floatingActionButton = {
@@ -96,7 +89,6 @@ private fun OcupacionListBody(
                     OcupacionCard(
                         ocupacion = ocupacion,
                         onClick = { onEvent(ListOcupacionUiEvent.Edit(ocupacion.ocupacionId)) },
-                        onDelete = { onEvent(ListOcupacionUiEvent.Delete(ocupacion.ocupacionId)) }
                     )
                 }
             }
@@ -108,7 +100,6 @@ private fun OcupacionListBody(
 private fun OcupacionCard(
     ocupacion: Ocupacion,
     onClick: () -> Unit,
-    onDelete: (Int) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -128,9 +119,6 @@ private fun OcupacionCard(
             }
             IconButton(onClick = onClick) {
                 Icon(Icons.Default.Edit, contentDescription = "Editar")
-            }
-            IconButton(onClick = { onDelete(ocupacion.ocupacionId) }) {
-                Icon(Icons.Default.Delete, contentDescription = "Eliminar")
             }
         }
     }

@@ -117,10 +117,10 @@ class EditEmpleadoViewModel @Inject constructor(
 
     private fun onLoad(id: Int?) {
         if (id == null || id == 0) {
-            _state.update { it.copy(isNew = true, empleadoId = 0) }
+            _state.update { EditEmpleadoUiState(isNew = true) }
             return
         }
-
+        _state.update { it.copy(saved = false, deleted = false) }
         viewModelScope.launch {
             val empleado = getEmpleadoUseCase(id)
             if (empleado != null) {
@@ -195,5 +195,9 @@ class EditEmpleadoViewModel @Inject constructor(
                 _state.update { it.copy(isDeleting = false, fechaIngresoError = e.message) }
             }
         }
+    }
+
+    fun resetNavigation() {
+        _state.update { it.copy(saved = false, deleted = false) }
     }
 }

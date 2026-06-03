@@ -51,7 +51,16 @@ class EditHoraExtraViewModel @Inject constructor(
     }
 
     private fun onLoad(id: Int?) {
-        if (id == null || id == 0) return
+        if (id == null || id == 0) {
+            _state.update { current ->
+                EditHoraExtraUiState(
+                    isNew = true,
+                    empleados = current.empleados
+                )
+            }
+            return
+        }
+        _state.update { it.copy(saved = false, deleted = false) }
         viewModelScope.launch {
             getHoraExtraUseCase(id)?.let { item ->
                 _state.update { it.copy(
@@ -112,5 +121,9 @@ class EditHoraExtraViewModel @Inject constructor(
             deleteHoraExtraUseCase(id)
             _state.update { it.copy(isDeleting = false, deleted = true) }
         }
+    }
+
+    fun resetNavigation() {
+        _state.update { it.copy(saved = false, deleted = false) }
     }
 }

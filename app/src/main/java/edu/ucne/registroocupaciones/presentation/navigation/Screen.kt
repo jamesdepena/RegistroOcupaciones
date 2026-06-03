@@ -7,17 +7,8 @@ sealed class Screen {
     data object OcupacionList : Screen()
 
     @Serializable
-    data class Ocupacion(val ocupacionId: Int) : Screen()
-
-    @Serializable
     data object EmpleadoList : Screen()
 
     @Serializable
-    data class EmpleadoForm(val empleadoId: Int) : Screen()
-
-    @Serializable
     data object HoraExtraList : Screen()
-
-    @Serializable
-    data class HoraExtraForm(val horaExtraId: Int) : Screen()
 }
