@@ -65,12 +65,7 @@ private fun OcupacionListBody(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Listado de Ocupaciones") },
-                navigationIcon = {
-                    IconButton(onClick = onDrawer) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menú")
-                    }
-                }
+                title = { Text("Listado de Ocupaciones") }
             )
         },
         floatingActionButton = {
