@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -90,7 +89,6 @@ fun EmpleadoListBody(
                    EmpleadoCard(
                        empleado = empleado,
                        onClick = { onEvent(ListEmpleadoUiEvent.Edit(empleado.empleadoId)) },
-                       onDelete = { onEvent(ListEmpleadoUiEvent.Delete(empleado.empleadoId)) }
                    )
                }
             }
@@ -102,7 +100,6 @@ fun EmpleadoListBody(
 private fun EmpleadoCard(
     empleado: Empleado,
     onClick: () -> Unit,
-    onDelete: (Int) -> Unit,
 ) {
     Card(
         modifier = Modifier
@@ -129,9 +126,6 @@ private fun EmpleadoCard(
             }
             IconButton(onClick = onClick) {
                 Icon(Icons.Default.Edit, contentDescription = "Editar")
-            }
-            IconButton(onClick = { onDelete(empleado.empleadoId) }) {
-                Icon(Icons.Default.Delete, contentDescription = "Eliminar")
             }
         }
     }
