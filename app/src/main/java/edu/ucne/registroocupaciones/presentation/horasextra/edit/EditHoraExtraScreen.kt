@@ -2,13 +2,14 @@ package edu.ucne.registroocupaciones.presentation.horasextra.edit
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -36,8 +37,9 @@ fun EditHoraExtraScreen(
         viewModel.onEvent(EditHoraExtraUiEvent.Load(horaExtraId))
     }
 
-    if (state.saved || state.deleted) {
-        SideEffect {
+    LaunchedEffect(state.saved, state.deleted) {
+        if (state.saved || state.deleted) {
+            viewModel.resetNavigation()
             onNavigateBack()
         }
     }
@@ -68,11 +70,6 @@ private fun EditHoraExtraBody(
             CenterAlignedTopAppBar(
                 title = { Text(if (state.isNew) "Registro Horas Extras" else "Editar Registro") },
                 navigationIcon = {
-                    IconButton(onClick = onDrawer) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menú")
-                    }
-                },
-                actions = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Regresar")
                     }
@@ -85,6 +82,8 @@ private fun EditHoraExtraBody(
                 .fillMaxSize()
                 .padding(padding)
                 .padding(8.dp)
+                .verticalScroll(rememberScrollState())
+                .imePadding()
         ) {
             ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
