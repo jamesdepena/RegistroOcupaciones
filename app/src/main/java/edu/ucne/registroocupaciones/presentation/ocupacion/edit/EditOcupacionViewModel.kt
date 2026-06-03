@@ -68,9 +68,10 @@ class EditOcupacionViewModel @Inject constructor(
 
     private fun onLoad(id: Int?) {
         if (id == null || id == 0) {
-            _state.update { it.copy(isNew = true, ocupacionId = null) }
+            _state.update { EditOcupacionUiState(isNew = true) }
             return
         }
+        _state.update { it.copy(saved = false, deleted = false) }
         viewModelScope.launch {
             val ocupacion = getOcupacionUseCase(id)
             ocupacion?.let { item ->
@@ -130,5 +131,9 @@ class EditOcupacionViewModel @Inject constructor(
                 _state.update { it.copy(isDeleting = false, descripcionError = e.message) }
             }
         }
+    }
+
+    fun resetNavigation() {
+        _state.update { it.copy(saved = false, deleted = false) }
     }
 }
